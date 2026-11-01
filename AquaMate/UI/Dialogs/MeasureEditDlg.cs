@@ -48,6 +48,9 @@ namespace AquaMate.UI.Dialogs
 
         public override void SetParameters(Dictionary<string, object> parameters)
         {
+            if (parameters == null || parameters.Count <= 0)
+                return;
+
             foreach (KeyValuePair<string, object> param in parameters) {
                 double? paramVal = (double?)param.Value;
                 string strVal = paramVal.HasValue ? paramVal.Value.ToString() : "-";
