@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -71,94 +70,94 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ITextBox ISpeciesEditorView.NameField
+        TextBox ISpeciesEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        ITextBox ISpeciesEditorView.DescriptionField
+        TextBox ISpeciesEditorView.DescriptionField
         {
-            get { return GetControlHandler<ITextBox>(txtDesc); }
+            get { return txtDesc; }
         }
 
-        IComboBox ISpeciesEditorView.TypeCombo
+        ComboBox ISpeciesEditorView.TypeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbType); }
+            get { return cmbType; }
         }
 
-        ITextBox ISpeciesEditorView.ScientificNameField
+        TextBox ISpeciesEditorView.ScientificNameField
         {
-            get { return GetControlHandler<ITextBox>(txtScientificName); }
+            get { return txtScientificName; }
         }
 
-        IComboBox ISpeciesEditorView.BioFamilyCombo
+        ComboBox ISpeciesEditorView.BioFamilyCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbFamily); }
+            get { return cmbFamily; }
         }
 
-        ITextBox ISpeciesEditorView.TempMinField
+        TextBox ISpeciesEditorView.TempMinField
         {
-            get { return GetControlHandler<ITextBox>(txtTempMin); }
+            get { return txtTempMin; }
         }
 
-        ITextBox ISpeciesEditorView.TempMaxField
+        TextBox ISpeciesEditorView.TempMaxField
         {
-            get { return GetControlHandler<ITextBox>(txtTempMax); }
+            get { return txtTempMax; }
         }
 
-        ITextBox ISpeciesEditorView.PHMinField
+        TextBox ISpeciesEditorView.PHMinField
         {
-            get { return GetControlHandler<ITextBox>(txtPHMin); }
+            get { return txtPHMin; }
         }
 
-        ITextBox ISpeciesEditorView.PHMaxField
+        TextBox ISpeciesEditorView.PHMaxField
         {
-            get { return GetControlHandler<ITextBox>(txtPHMax); }
+            get { return txtPHMax; }
         }
 
-        ITextBox ISpeciesEditorView.GHMinField
+        TextBox ISpeciesEditorView.GHMinField
         {
-            get { return GetControlHandler<ITextBox>(txtGHMin); }
+            get { return txtGHMin; }
         }
 
-        ITextBox ISpeciesEditorView.GHMaxField
+        TextBox ISpeciesEditorView.GHMaxField
         {
-            get { return GetControlHandler<ITextBox>(txtGHMax); }
+            get { return txtGHMax; }
         }
 
-        ITextBox ISpeciesEditorView.AdultSizeField
+        TextBox ISpeciesEditorView.AdultSizeField
         {
-            get { return GetControlHandler<ITextBox>(txtAdultSize); }
+            get { return txtAdultSize; }
         }
 
-        ITextBox ISpeciesEditorView.LifeSpanField
+        TextBox ISpeciesEditorView.LifeSpanField
         {
-            get { return GetControlHandler<ITextBox>(txtLifeSpan); }
+            get { return txtLifeSpan; }
         }
 
-        IComboBox ISpeciesEditorView.SwimLevelCombo
+        ComboBox ISpeciesEditorView.SwimLevelCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbSwimLevel); }
+            get { return cmbSwimLevel; }
         }
 
-        IComboBox ISpeciesEditorView.DistributionCombo
+        ComboBox ISpeciesEditorView.DistributionCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbDistribution); }
+            get { return cmbDistribution; }
         }
 
-        IComboBox ISpeciesEditorView.HabitatCombo
+        ComboBox ISpeciesEditorView.HabitatCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbHabitat); }
+            get { return cmbHabitat; }
         }
 
-        IComboBox ISpeciesEditorView.CareLevelCombo
+        ComboBox ISpeciesEditorView.CareLevelCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbCareLevel); }
+            get { return cmbCareLevel; }
         }
 
-        IComboBox ISpeciesEditorView.TemperamentCombo
+        ComboBox ISpeciesEditorView.TemperamentCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbTemperament); }
+            get { return cmbTemperament; }
         }
 
         #endregion

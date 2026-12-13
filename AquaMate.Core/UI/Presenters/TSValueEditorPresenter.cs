@@ -7,18 +7,18 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Logging;
 using AquaMate.TSDB;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface ITSValueEditorView : IEditorView<TSValue>
     {
-        IDateTimeBox TimestampField { get; }
-        ITextBox ValueField { get; }
+        DateTimePicker TimestampField { get; }
+        TextBox ValueField { get; }
     }
 
 

@@ -39,12 +39,6 @@
         <Reference Include="BSLib.DataViz.WFControls">
             <HintPath>..\libs\BSLib.DataViz.WFControls.dll</HintPath>
         </Reference>
-        <Reference Include="BSLib.Design">
-            <HintPath>..\libs\BSLib.Design.dll</HintPath>
-        </Reference>
-        <Reference Include="BSLib.Design.WFHandlers">
-            <HintPath>..\libs\BSLib.Design.WFHandlers.dll</HintPath>
-        </Reference>
         <Reference Include="BSLib.Controls">
             <HintPath>..\libs\BSLib.Controls.dll</HintPath>
         </Reference>

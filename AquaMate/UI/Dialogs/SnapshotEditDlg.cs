@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -63,19 +62,19 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ITextBox ISnapshotEditorView.NameField
+        TextBox ISnapshotEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        IPictureBox ISnapshotEditorView.PicBox
+        PictureBox ISnapshotEditorView.PicBox
         {
-            get { return GetControlHandler<IPictureBox>(pictureBox1); }
+            get { return pictureBox1; }
         }
 
-        IDateTimeBox ISnapshotEditorView.TimestampField
+        DateTimePicker ISnapshotEditorView.TimestampField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpDateTime); }
+            get { return dtpDateTime; }
         }
 
         #endregion

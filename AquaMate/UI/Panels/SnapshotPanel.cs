@@ -15,7 +15,6 @@ using AquaMate.Core.Model;
 using AquaMate.Logging;
 using AquaMate.UI.Dialogs;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -30,7 +29,7 @@ namespace AquaMate.UI.Panels
 
         protected override void UpdateListView()
         {
-            var lv = GetControlHandler<IListView>(ListView);
+            var lv = ListView;
             ModelPresenter.FillSnapshotsLV(lv, fModel);
         }
 

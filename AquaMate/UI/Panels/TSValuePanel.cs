@@ -10,7 +10,6 @@ using System;
 using AquaMate.Core;
 using AquaMate.TSDB;
 using AquaMate.UI.Dialogs;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -40,7 +39,7 @@ namespace AquaMate.UI.Panels
         {
             if (fPointId == 0) return;
 
-            var lv = GetControlHandler<IListView>(ListView);
+            var lv = ListView;
             ModelPresenter.FillTSValuesLV(lv, fModel, fPointId);
         }
 

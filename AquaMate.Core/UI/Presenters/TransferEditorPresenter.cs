@@ -8,26 +8,26 @@
 
 using System;
 using System.Collections.Generic;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface ITransferEditorView : IEditorView<Transfer>
     {
-        ITextBox NameField { get; }
-        IComboBox SourceCombo { get; }
-        IComboBox TargetCombo { get; }
-        IDateTimeBox DateField { get; }
-        IComboBox TypeCombo { get; }
-        ITextBox CauseField { get; }
-        ITextBox QuantityField { get; }
-        ITextBox UnitPriceField { get; }
-        IComboBox ShopCombo { get; }
+        TextBox NameField { get; }
+        ComboBox SourceCombo { get; }
+        ComboBox TargetCombo { get; }
+        DateTimePicker DateField { get; }
+        ComboBox TypeCombo { get; }
+        TextBox CauseField { get; }
+        TextBox QuantityField { get; }
+        TextBox UnitPriceField { get; }
+        ComboBox ShopCombo { get; }
     }
 
 

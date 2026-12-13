@@ -7,22 +7,22 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Logging;
 using AquaMate.TSDB;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface ITSPointEditorView : IEditorView<TSPoint>
     {
-        ITextBox NameField { get; }
-        ITextBox MeasureUnitField { get; }
-        ITextBox MinField { get; }
-        ITextBox MaxField { get; }
-        ITextBox DeviationField { get; }
-        ITextBox SIDField { get; }
+        TextBox NameField { get; }
+        TextBox MeasureUnitField { get; }
+        TextBox MinField { get; }
+        TextBox MaxField { get; }
+        TextBox DeviationField { get; }
+        TextBox SIDField { get; }
     }
 
 

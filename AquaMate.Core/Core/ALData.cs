@@ -13,7 +13,6 @@ using AquaMate.Core.Model;
 using AquaMate.Core.Model.Tanks;
 using AquaMate.Core.Types;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.Core
 {

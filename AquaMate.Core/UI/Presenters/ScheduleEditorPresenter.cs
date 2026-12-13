@@ -7,24 +7,24 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface IScheduleEditorView : IEditorView<Schedule>
     {
-        IComboBox AquariumCombo { get; }
-        IDateTimeBox TimestampField { get; }
-        ITextBox EventField { get; }
-        ICheckBox ReminderCheck { get; }
-        IComboBox TypeCombo { get; }
-        IComboBox StatusCombo { get; }
-        ITextBox NoteField { get; }
+        ComboBox AquariumCombo { get; }
+        DateTimePicker TimestampField { get; }
+        TextBox EventField { get; }
+        CheckBox ReminderCheck { get; }
+        ComboBox TypeCombo { get; }
+        ComboBox StatusCombo { get; }
+        TextBox NoteField { get; }
     }
 
 

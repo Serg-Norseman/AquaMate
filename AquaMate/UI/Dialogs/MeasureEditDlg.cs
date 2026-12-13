@@ -12,7 +12,6 @@ using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -103,74 +102,74 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        IComboBox IMeasureEditorView.AquariumCombo
+        ComboBox IMeasureEditorView.AquariumCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbAquarium); }
+            get { return cmbAquarium; }
         }
 
-        IDateTimeBox IMeasureEditorView.TimestampField
+        DateTimePicker IMeasureEditorView.TimestampField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpTimestamp); }
+            get { return dtpTimestamp; }
         }
 
-        ITextBox IMeasureEditorView.TemperatureField
+        TextBox IMeasureEditorView.TemperatureField
         {
-            get { return GetControlHandler<ITextBox>(txtTemperature); }
+            get { return txtTemperature; }
         }
 
-        ITextBox IMeasureEditorView.NO3Field
+        TextBox IMeasureEditorView.NO3Field
         {
-            get { return GetControlHandler<ITextBox>(txtNO3); }
+            get { return txtNO3; }
         }
 
-        ITextBox IMeasureEditorView.NO2Field
+        TextBox IMeasureEditorView.NO2Field
         {
-            get { return GetControlHandler<ITextBox>(txtNO2); }
+            get { return txtNO2; }
         }
 
-        ITextBox IMeasureEditorView.GHField
+        TextBox IMeasureEditorView.GHField
         {
-            get { return GetControlHandler<ITextBox>(txtGH); }
+            get { return txtGH; }
         }
 
-        ITextBox IMeasureEditorView.KHField
+        TextBox IMeasureEditorView.KHField
         {
-            get { return GetControlHandler<ITextBox>(txtKH); }
+            get { return txtKH; }
         }
 
-        ITextBox IMeasureEditorView.PHField
+        TextBox IMeasureEditorView.PHField
         {
-            get { return GetControlHandler<ITextBox>(txtPH); }
+            get { return txtPH; }
         }
 
-        ITextBox IMeasureEditorView.Cl2Field
+        TextBox IMeasureEditorView.Cl2Field
         {
-            get { return GetControlHandler<ITextBox>(txtCl2); }
+            get { return txtCl2; }
         }
 
-        ITextBox IMeasureEditorView.CO2Field
+        TextBox IMeasureEditorView.CO2Field
         {
-            get { return GetControlHandler<ITextBox>(txtCO2); }
+            get { return txtCO2; }
         }
 
-        ITextBox IMeasureEditorView.NHField
+        TextBox IMeasureEditorView.NHField
         {
-            get { return GetControlHandler<ITextBox>(txtNHtot); }
+            get { return txtNHtot; }
         }
 
-        ITextBox IMeasureEditorView.NH3Field
+        TextBox IMeasureEditorView.NH3Field
         {
-            get { return GetControlHandler<ITextBox>(txtNH3); }
+            get { return txtNH3; }
         }
 
-        ITextBox IMeasureEditorView.NH4Field
+        TextBox IMeasureEditorView.NH4Field
         {
-            get { return GetControlHandler<ITextBox>(txtNH4); }
+            get { return txtNH4; }
         }
 
-        ITextBox IMeasureEditorView.PO4Field
+        TextBox IMeasureEditorView.PO4Field
         {
-            get { return GetControlHandler<ITextBox>(txtPO4); }
+            get { return txtPO4; }
         }
 
         #endregion

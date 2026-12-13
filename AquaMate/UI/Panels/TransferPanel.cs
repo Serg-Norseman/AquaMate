@@ -12,8 +12,6 @@ using System.Drawing;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.UI.Dialogs;
-using BSLib.Design.Handlers;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -41,9 +39,9 @@ namespace AquaMate.UI.Panels
         protected override void UpdateListView()
         {
             Font defFont = ListView.Font;
-            var boldFont = new FontHandler(new Font(defFont, FontStyle.Bold));
+            var boldFont = new Font(defFont, FontStyle.Bold);
 
-            var lv = GetControlHandler<IListView>(ListView);
+            var lv = ListView;
             ModelPresenter.FillTransfersLV(lv, fModel, boldFont);
         }
     }

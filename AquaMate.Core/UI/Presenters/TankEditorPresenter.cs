@@ -7,17 +7,17 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface ITankEditorView : IEditorView<ITank>
     {
-        IPropertyGrid PropsGrid { get; }
+        PropertyGrid PropsGrid { get; }
     }
 
 

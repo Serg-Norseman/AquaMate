@@ -7,29 +7,29 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface IDeviceEditorView : IEditorView<Device>
     {
-        IComboBox AquariumCombo { get; }
-        IComboBox TSPointsCombo { get; }
-        ITextBox NameField { get; }
-        IComboBox BrandCombo { get; }
-        ICheckBox EnabledCheck { get; }
-        ICheckBox DigitalCheck { get; }
-        IComboBox TypeCombo { get; }
-        ITextBox PowerField { get; }
-        ITextBox WorkTimeField { get; }
-        ITextBox NoteField { get; }
-        IComboBox StateCombo { get; }
-        IPropertyGrid PropsGrid { get; }
+        ComboBox AquariumCombo { get; }
+        ComboBox TSPointsCombo { get; }
+        TextBox NameField { get; }
+        ComboBox BrandCombo { get; }
+        CheckBox EnabledCheck { get; }
+        CheckBox DigitalCheck { get; }
+        ComboBox TypeCombo { get; }
+        TextBox PowerField { get; }
+        TextBox WorkTimeField { get; }
+        TextBox NoteField { get; }
+        ComboBox StateCombo { get; }
+        PropertyGrid PropsGrid { get; }
     }
 
 

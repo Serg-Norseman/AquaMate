@@ -9,7 +9,6 @@
 using System;
 using System.Windows.Forms;
 using AquaMate.Core;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -80,70 +79,70 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ICheckBox ISettingsDialogView.AutorunCheck
+        CheckBox ISettingsDialogView.AutorunCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkAutorun); }
+            get { return chkAutorun; }
         }
 
-        ICheckBox ISettingsDialogView.HideClosedTanksCheck
+        CheckBox ISettingsDialogView.HideClosedTanksCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkHideClosedTanks); }
+            get { return chkHideClosedTanks; }
         }
 
-        ICheckBox ISettingsDialogView.ExitOnCloseCheck
+        CheckBox ISettingsDialogView.ExitOnCloseCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkExitOnClose); }
+            get { return chkExitOnClose; }
         }
 
-        ICheckBox ISettingsDialogView.HideAtStartupCheck
+        CheckBox ISettingsDialogView.HideAtStartupCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkHideAtStartup); }
+            get { return chkHideAtStartup; }
         }
 
-        IComboBox ISettingsDialogView.LocaleCombo
+        ComboBox ISettingsDialogView.LocaleCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbLocale); }
+            get { return cmbLocale; }
         }
 
-        ICheckBox ISettingsDialogView.HideLossesCheck
+        CheckBox ISettingsDialogView.HideLossesCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkHideLosses); }
+            get { return chkHideLosses; }
         }
 
 
-        IComboBox ISettingsDialogView.LengthUoMCombo
+        ComboBox ISettingsDialogView.LengthUoMCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbLengthUoM); }
+            get { return cmbLengthUoM; }
         }
 
-        IComboBox ISettingsDialogView.VolumeUoMCombo
+        ComboBox ISettingsDialogView.VolumeUoMCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbVolumeUoM); }
+            get { return cmbVolumeUoM; }
         }
 
-        IComboBox ISettingsDialogView.MassUoMCombo
+        ComboBox ISettingsDialogView.MassUoMCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbMassUoM); }
+            get { return cmbMassUoM; }
         }
 
-        IComboBox ISettingsDialogView.TemperatureUoMCombo
+        ComboBox ISettingsDialogView.TemperatureUoMCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbTemperatureUoM); }
+            get { return cmbTemperatureUoM; }
         }
 
-        ICheckBox ISettingsDialogView.ChannelEnabledCheck
+        CheckBox ISettingsDialogView.ChannelEnabledCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkEnabled); }
+            get { return chkEnabled; }
         }
 
-        IComboBox ISettingsDialogView.ChannelNameCombo
+        ComboBox ISettingsDialogView.ChannelNameCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbChannel); }
+            get { return cmbChannel; }
         }
 
-        IComboBox ISettingsDialogView.ChannelParametersCombo
+        ComboBox ISettingsDialogView.ChannelParametersCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbParameters); }
+            get { return cmbParameters; }
         }
 
         #endregion

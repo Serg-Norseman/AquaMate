@@ -8,12 +8,12 @@
 
 using System;
 using System.Linq;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Types;
 using AquaMate.DataCollection;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
@@ -21,21 +21,21 @@ namespace AquaMate.UI
     {
         ALSettings Settings { get; set; }
 
-        ICheckBox AutorunCheck { get; }
-        ICheckBox HideClosedTanksCheck { get; }
-        ICheckBox ExitOnCloseCheck { get; }
-        ICheckBox HideAtStartupCheck { get; }
-        IComboBox LocaleCombo { get; }
-        ICheckBox HideLossesCheck { get; }
+        CheckBox AutorunCheck { get; }
+        CheckBox HideClosedTanksCheck { get; }
+        CheckBox ExitOnCloseCheck { get; }
+        CheckBox HideAtStartupCheck { get; }
+        ComboBox LocaleCombo { get; }
+        CheckBox HideLossesCheck { get; }
 
-        IComboBox LengthUoMCombo { get; }
-        IComboBox VolumeUoMCombo { get; }
-        IComboBox MassUoMCombo { get; }
-        IComboBox TemperatureUoMCombo { get; }
+        ComboBox LengthUoMCombo { get; }
+        ComboBox VolumeUoMCombo { get; }
+        ComboBox MassUoMCombo { get; }
+        ComboBox TemperatureUoMCombo { get; }
 
-        ICheckBox ChannelEnabledCheck { get; }
-        IComboBox ChannelNameCombo { get; }
-        IComboBox ChannelParametersCombo { get; }
+        CheckBox ChannelEnabledCheck { get; }
+        ComboBox ChannelNameCombo { get; }
+        ComboBox ChannelParametersCombo { get; }
 
         void SelectTab(int tabIndex);
     }

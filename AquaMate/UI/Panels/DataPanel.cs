@@ -1,7 +1,7 @@
 ﻿/*
  *  AquaMate, home aquariums manager.
  *  Copyright (C) 2019-2026 by Sergey V. Zhdanovskih.
- *  
+ *
  *  Licensed under the GNU General Public License (GPL) v3.
  *  See LICENSE file in the project root for full license information.
  */
@@ -15,16 +15,14 @@ using AquaMate.Core.Model;
 using AquaMate.Logging;
 using AquaMate.UI.Components;
 using BSLib;
-using BSLib.Design.MVP;
 
 namespace AquaMate.UI.Panels
 {
-    public class DataPanel : Panel, IDataPanel, BSLib.Design.MVP.IView, IView
+    public class DataPanel : Panel, IDataPanel, IView
     {
         private readonly ILogger fLogger = LogManager.GetLogger(ALCore.LOG_FILE, ALCore.LOG_LEVEL, "DataPanel");
 
         private readonly List<UserAction> fActions;
-        private readonly ControlsManager fControlsManager;
         protected IBrowser fBrowser;
         protected IModel fModel;
 
@@ -50,8 +48,6 @@ namespace AquaMate.UI.Panels
             }
         }
 
-        public string Title { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-
         public DataPanel()
         {
             BackColor = SystemColors.Control;
@@ -59,12 +55,6 @@ namespace AquaMate.UI.Panels
             Dock = DockStyle.Fill;
 
             fActions = new List<UserAction>();
-            fControlsManager = new ControlsManager(this);
-        }
-
-        protected T GetControlHandler<T>(object control) where T : class, IControl
-        {
-            return fControlsManager.GetControl<T>(control);
         }
 
         public virtual void SetLocale()
@@ -144,23 +134,6 @@ namespace AquaMate.UI.Panels
         public virtual void TickTimer()
         {
             // dummy
-        }
-
-        public void Close()
-        {
-        }
-
-        public object GetControl(string controlName)
-        {
-            return null;
-        }
-
-        public void SetToolTip(object component, string toolTip)
-        {
-        }
-
-        public void Activate()
-        {
         }
     }
 }

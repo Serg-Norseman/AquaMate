@@ -7,35 +7,35 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface ISpeciesEditorView : IEditorView<Species>
     {
-        ITextBox NameField { get; }
-        ITextBox DescriptionField { get; }
-        IComboBox TypeCombo { get; }
-        ITextBox ScientificNameField { get; }
-        IComboBox BioFamilyCombo { get; }
-        ITextBox TempMinField { get; }
-        ITextBox TempMaxField { get; }
-        ITextBox PHMinField { get; }
-        ITextBox PHMaxField { get; }
-        ITextBox GHMinField { get; }
-        ITextBox GHMaxField { get; }
-        ITextBox AdultSizeField { get; }
-        ITextBox LifeSpanField { get; }
-        IComboBox SwimLevelCombo { get; }
-        IComboBox DistributionCombo { get; }
-        IComboBox HabitatCombo { get; }
-        IComboBox CareLevelCombo { get; }
-        IComboBox TemperamentCombo { get; }
+        TextBox NameField { get; }
+        TextBox DescriptionField { get; }
+        ComboBox TypeCombo { get; }
+        TextBox ScientificNameField { get; }
+        ComboBox BioFamilyCombo { get; }
+        TextBox TempMinField { get; }
+        TextBox TempMaxField { get; }
+        TextBox PHMinField { get; }
+        TextBox PHMaxField { get; }
+        TextBox GHMinField { get; }
+        TextBox GHMaxField { get; }
+        TextBox AdultSizeField { get; }
+        TextBox LifeSpanField { get; }
+        ComboBox SwimLevelCombo { get; }
+        ComboBox DistributionCombo { get; }
+        ComboBox HabitatCombo { get; }
+        ComboBox CareLevelCombo { get; }
+        ComboBox TemperamentCombo { get; }
     }
 
 

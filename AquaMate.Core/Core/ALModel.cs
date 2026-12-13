@@ -17,7 +17,6 @@ using AquaMate.Logging;
 using AquaMate.TSDB;
 using AquaMate.UI;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 using SQLite;
 
 namespace AquaMate.Core

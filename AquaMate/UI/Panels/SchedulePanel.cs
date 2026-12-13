@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.UI.Dialogs;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -22,7 +21,7 @@ namespace AquaMate.UI.Panels
 
         protected override void UpdateListView()
         {
-            var lv = GetControlHandler<IListView>(ListView);
+            var lv = ListView;
             ModelPresenter.FillScheduleLV(lv, fModel);
         }
 

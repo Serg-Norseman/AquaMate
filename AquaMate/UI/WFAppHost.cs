@@ -16,10 +16,6 @@ using AquaMate.Core;
 using AquaMate.MCP;
 using AquaMate.UI.Components;
 using AquaMate.UI.Dialogs;
-using BSLib.Design.Graphics;
-using BSLib.Design.Handlers;
-using BSLib.Design.IoC;
-using BSLib.Design.MVP;
 using ZLMKit.MCP;
 
 namespace AquaMate.UI
@@ -45,7 +41,6 @@ namespace AquaMate.UI
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            RegisterControlHandlers();
             RegisterViews();
 
             mcpStartup();
@@ -57,27 +52,17 @@ namespace AquaMate.UI
             Application.Run(mainForm);
         }
 
-        public override byte[] ImageToByte(IImage image)
+        public override byte[] ImageToByte(Image image)
         {
-            if (image is ImageHandler handler) {
-                var wfImage = handler.Handle;
-                return UIHelper.ImageToByte(wfImage, ImageFormat.Jpeg);
-            } else {
-                return null;
-            }
+            return (image == null) ? null : UIHelper.ImageToByte(image, ImageFormat.Jpeg);
         }
 
-        public override IImage ByteToImage(byte[] imageBytes)
+        public override Image ByteToImage(byte[] imageBytes)
         {
-            if (imageBytes == null) {
-                return null;
-            } else {
-                var wfImage = UIHelper.ByteToImage(imageBytes);
-                return new ImageHandler(wfImage);
-            }
+            return (imageBytes == null) ? null : UIHelper.ByteToImage(imageBytes);
         }
 
-        public override IImage LoadImage()
+        public override Image LoadImage()
         {
             Image image = null;
 
@@ -96,10 +81,10 @@ namespace AquaMate.UI
                 }
             }
 
-            return new ImageHandler(image);
+            return image;
         }
 
-        public override void SaveImage(IImage image)
+        public override void SaveImage(Image image)
         {
             string fileName = UIHelper.GetSaveFile("title", "context",
                           "Image Files (*.jpg; *.jpeg; *.png; *.gif; *.tiff)|*.jpg;*.jpeg;*.png;*.gif;*.tiff",
@@ -108,42 +93,17 @@ namespace AquaMate.UI
             if (string.IsNullOrEmpty(fileName))
                 return;
 
-            var wfImage = ((ImageHandler)image).Handle;
-            wfImage.Save(fileName);
-        }
-
-        public static void RegisterControlHandlers()
-        {
-            ControlsManager.RegisterHandlerType(typeof(Button), typeof(ButtonHandler));
-            ControlsManager.RegisterHandlerType(typeof(CheckBox), typeof(CheckBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(ComboBox), typeof(ComboBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(Label), typeof(LabelHandler));
-            ControlsManager.RegisterHandlerType(typeof(MaskedTextBox), typeof(MaskedTextBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(NumericUpDown), typeof(NumericBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(ProgressBar), typeof(ProgressBarHandler));
-            ControlsManager.RegisterHandlerType(typeof(RadioButton), typeof(RadioButtonHandler));
-            ControlsManager.RegisterHandlerType(typeof(TabControl), typeof(TabControlHandler));
-            ControlsManager.RegisterHandlerType(typeof(TextBox), typeof(TextBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(TreeView), typeof(TreeViewHandler));
-            ControlsManager.RegisterHandlerType(typeof(ToolStripMenuItem), typeof(MenuItemHandler));
-            ControlsManager.RegisterHandlerType(typeof(ToolStripComboBox), typeof(ToolStripComboBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(PropertyGrid), typeof(PropertyGridHandler));
-            ControlsManager.RegisterHandlerType(typeof(DateTimePicker), typeof(DateTimeBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(PictureBox), typeof(PictureBoxHandler));
-            ControlsManager.RegisterHandlerType(typeof(ZListView), typeof(ZListViewHandler));
+            image.Save(fileName);
         }
 
         public static void RegisterViews()
         {
-            var container = Container;
-            container.Reset();
+            ViewFactory.Reset();
 
-            container.Register<IGraphicsProvider, WFGfxProvider>(LifeCycle.Singleton);
-
-            container.Register<IAquariumEditorView, AquariumEditDlg>(LifeCycle.Transient);
-            container.Register<ICalculatorView, CalculatorDlg>(LifeCycle.Transient);
-            container.Register<ISettingsDialogView, SettingsDlg>(LifeCycle.Transient);
-            container.Register<ITankEditorView, TankEditDlg>(LifeCycle.Transient);
+            ViewFactory.Register<IAquariumEditorView>(args => new AquariumEditDlg());
+            ViewFactory.Register<ICalculatorView>(args => new CalculatorDlg());
+            ViewFactory.Register<ISettingsDialogView>(args => new SettingsDlg());
+            ViewFactory.Register<ITankEditorView>(args => new TankEditDlg());
         }
 
         #region MCP Support

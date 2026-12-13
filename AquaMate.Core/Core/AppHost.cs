@@ -8,6 +8,7 @@
 
 using System;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -15,8 +16,6 @@ using System.Threading;
 using AquaMate.Logging;
 using AquaMate.UI;
 using BSLib;
-using BSLib.Design.Graphics;
-using BSLib.Design.IoC;
 using Microsoft.Win32;
 
 namespace AquaMate.Core
@@ -33,8 +32,6 @@ namespace AquaMate.Core
 
         private static string fAppDataPath = null;
         private static AppHost fInstance;
-        private static IocContainer fIocContainer;
-        private static IGraphicsProvider fGfxProvider;
 
 
         public static AppHost Instance
@@ -47,26 +44,6 @@ namespace AquaMate.Core
             }
         }
 
-        public static IocContainer Container
-        {
-            get { return fIocContainer; }
-        }
-
-        public static IGraphicsProvider GfxProvider
-        {
-            get {
-                if (fGfxProvider == null) {
-                    fGfxProvider = fIocContainer.Resolve<IGraphicsProvider>();
-                }
-                return fGfxProvider;
-            }
-        }
-
-
-        static AppHost()
-        {
-            fIocContainer = new IocContainer();
-        }
 
         public AppHost()
         {
@@ -80,9 +57,9 @@ namespace AquaMate.Core
         {
         }
 
-        public static TTypeToResolve ResolveDialog<TTypeToResolve>(params object[] parameters) where TTypeToResolve : AquaMate.UI.IView
+        public static TTypeToResolve ResolveDialog<TTypeToResolve>(params object[] parameters) where TTypeToResolve : class, AquaMate.UI.IView
         {
-            return Container.Resolve<TTypeToResolve>(parameters);
+            return ViewFactory.Resolve<TTypeToResolve>(parameters);
         }
 
         public void ShowCalculator()
@@ -116,22 +93,22 @@ namespace AquaMate.Core
             }
         }
 
-        public virtual byte[] ImageToByte(IImage image)
+        public virtual byte[] ImageToByte(Image image)
         {
             return null;
         }
 
-        public virtual IImage ByteToImage(byte[] imageBytes)
+        public virtual Image ByteToImage(byte[] imageBytes)
         {
             return null;
         }
 
-        public virtual IImage LoadImage()
+        public virtual Image LoadImage()
         {
             return null;
         }
 
-        public virtual void SaveImage(IImage image)
+        public virtual void SaveImage(Image image)
         {
             // dummy
         }

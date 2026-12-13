@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.TSDB;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -50,14 +49,14 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        IDateTimeBox ITSValueEditorView.TimestampField
+        DateTimePicker ITSValueEditorView.TimestampField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpTimestamp); }
+            get { return dtpTimestamp; }
         }
 
-        ITextBox ITSValueEditorView.ValueField
+        TextBox ITSValueEditorView.ValueField
         {
-            get { return GetControlHandler<ITextBox>(txtValue); }
+            get { return txtValue; }
         }
 
         #endregion

@@ -9,7 +9,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.Core.Calculations
 {

@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -72,49 +71,49 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ITextBox ITransferEditorView.NameField
+        TextBox ITransferEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        IComboBox ITransferEditorView.SourceCombo
+        ComboBox ITransferEditorView.SourceCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbSource); }
+            get { return cmbSource; }
         }
 
-        IComboBox ITransferEditorView.TargetCombo
+        ComboBox ITransferEditorView.TargetCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbTarget); }
+            get { return cmbTarget; }
         }
 
-        IDateTimeBox ITransferEditorView.DateField
+        DateTimePicker ITransferEditorView.DateField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpDate); }
+            get { return dtpDate; }
         }
 
-        IComboBox ITransferEditorView.TypeCombo
+        ComboBox ITransferEditorView.TypeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbType); }
+            get { return cmbType; }
         }
 
-        ITextBox ITransferEditorView.CauseField
+        TextBox ITransferEditorView.CauseField
         {
-            get { return GetControlHandler<ITextBox>(txtCause); }
+            get { return txtCause; }
         }
 
-        ITextBox ITransferEditorView.QuantityField
+        TextBox ITransferEditorView.QuantityField
         {
-            get { return GetControlHandler<ITextBox>(txtQty); }
+            get { return txtQty; }
         }
 
-        ITextBox ITransferEditorView.UnitPriceField
+        TextBox ITransferEditorView.UnitPriceField
         {
-            get { return GetControlHandler<ITextBox>(txtUnitPrice); }
+            get { return txtUnitPrice; }
         }
 
-        IComboBox ITransferEditorView.ShopCombo
+        ComboBox ITransferEditorView.ShopCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbShop); }
+            get { return cmbShop; }
         }
 
         #endregion

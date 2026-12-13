@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -55,39 +54,39 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        IComboBox IScheduleEditorView.AquariumCombo
+        ComboBox IScheduleEditorView.AquariumCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbAquarium); }
+            get { return cmbAquarium; }
         }
 
-        IDateTimeBox IScheduleEditorView.TimestampField
+        DateTimePicker IScheduleEditorView.TimestampField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpDateTime); }
+            get { return dtpDateTime; }
         }
 
-        ITextBox IScheduleEditorView.EventField
+        TextBox IScheduleEditorView.EventField
         {
-            get { return GetControlHandler<ITextBox>(txtEvent); }
+            get { return txtEvent; }
         }
 
-        ICheckBox IScheduleEditorView.ReminderCheck
+        CheckBox IScheduleEditorView.ReminderCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkReminder); }
+            get { return chkReminder; }
         }
 
-        IComboBox IScheduleEditorView.TypeCombo
+        ComboBox IScheduleEditorView.TypeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbSchedule); }
+            get { return cmbSchedule; }
         }
 
-        IComboBox IScheduleEditorView.StatusCombo
+        ComboBox IScheduleEditorView.StatusCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbStatus); }
+            get { return cmbStatus; }
         }
 
-        ITextBox IScheduleEditorView.NoteField
+        TextBox IScheduleEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
         #endregion

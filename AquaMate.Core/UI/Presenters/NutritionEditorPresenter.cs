@@ -7,22 +7,22 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface INutritionEditorView : IEditorView<Nutrition>
     {
-        ITextBox NameField { get; }
-        IComboBox BrandCombo { get; }
-        ITextBox AmountField { get; }
-        ITextBox NoteField { get; }
-        IComboBox StateCombo { get; }
+        TextBox NameField { get; }
+        ComboBox BrandCombo { get; }
+        TextBox AmountField { get; }
+        TextBox NoteField { get; }
+        ComboBox StateCombo { get; }
     }
 
 

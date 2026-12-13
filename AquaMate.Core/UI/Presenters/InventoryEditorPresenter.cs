@@ -8,23 +8,23 @@
 
 using System;
 using System.Collections.Generic;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface IInventoryEditorView : IEditorView<Inventory>
     {
-        ITextBox NameField { get; }
-        IComboBox BrandCombo { get; }
-        IComboBox TypeCombo { get; }
-        ITextBox NoteField { get; }
-        IComboBox StateCombo { get; }
-        IPropertyGrid PropsGrid { get; }
+        TextBox NameField { get; }
+        ComboBox BrandCombo { get; }
+        ComboBox TypeCombo { get; }
+        TextBox NoteField { get; }
+        ComboBox StateCombo { get; }
+        PropertyGrid PropsGrid { get; }
     }
 
 

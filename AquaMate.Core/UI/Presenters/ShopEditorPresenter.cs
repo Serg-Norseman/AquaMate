@@ -7,22 +7,22 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface IShopEditorView : IEditorView<Shop>
     {
-        ITextBox NameField { get; }
-        ITextBox AddressField { get; }
-        ITextBox TelephoneField { get; }
-        ITextBox WebSiteField { get; }
-        ITextBox EmailField { get; }
-        ITextBox NoteField { get; }
+        TextBox NameField { get; }
+        TextBox AddressField { get; }
+        TextBox TelephoneField { get; }
+        TextBox WebSiteField { get; }
+        TextBox EmailField { get; }
+        TextBox NoteField { get; }
     }
 
 

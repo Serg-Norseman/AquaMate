@@ -6,19 +6,19 @@
  *  See LICENSE file in the project root for full license information.
  */
 
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Calculations;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface ICalculatorView : IDialogView<IModel>
     {
-        IComboBox TypeCombo { get; }
-        IPropertyGrid ArgsGrid { get; }
-        ITextBox DescriptionField { get; }
+        ComboBox TypeCombo { get; }
+        PropertyGrid ArgsGrid { get; }
+        TextBox DescriptionField { get; }
     }
 
 

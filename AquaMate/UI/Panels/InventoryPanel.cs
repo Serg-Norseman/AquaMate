@@ -11,8 +11,8 @@ using System.Collections.Generic;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
+using AquaMate.UI.Components;
 using AquaMate.UI.Dialogs;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -55,9 +55,9 @@ namespace AquaMate.UI.Panels
 
         #region View interface implementation
 
-        IListView LV
+        ZListView LV
         {
-            get { return GetControlHandler<IListView>(ListView); }
+            get { return ListView; }
         }
 
         #endregion

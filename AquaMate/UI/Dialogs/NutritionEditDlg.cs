@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -57,36 +56,36 @@ namespace AquaMate.UI.Dialogs
         private void tabControl_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (tabControl.SelectedIndex == 1) {
-                var lv = GetControlHandler<IListView>(lvTransfers);
+                var lv = lvTransfers;
                 ModelPresenter.FillTransfersLVPreview(lv, fPresenter.Model, fPresenter.Record, false);
             }
         }
 
         #region View interface implementation
 
-        ITextBox INutritionEditorView.NameField
+        TextBox INutritionEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        IComboBox INutritionEditorView.BrandCombo
+        ComboBox INutritionEditorView.BrandCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbBrand); }
+            get { return cmbBrand; }
         }
 
-        ITextBox INutritionEditorView.AmountField
+        TextBox INutritionEditorView.AmountField
         {
-            get { return GetControlHandler<ITextBox>(txtAmount); }
+            get { return txtAmount; }
         }
 
-        ITextBox INutritionEditorView.NoteField
+        TextBox INutritionEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
-        IComboBox INutritionEditorView.StateCombo
+        ComboBox INutritionEditorView.StateCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbState); }
+            get { return cmbState; }
         }
 
         #endregion

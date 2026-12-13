@@ -11,7 +11,6 @@ using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -63,41 +62,41 @@ namespace AquaMate.UI.Dialogs
         private void tabControl_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (tabControl1.SelectedIndex == 1) {
-                var lv = GetControlHandler<IListView>(lvTransfers);
+                var lv = lvTransfers;
                 ModelPresenter.FillTransfersLVPreview(lv, fPresenter.Model, fPresenter.Record);
             }
         }
 
         #region View interface implementation
 
-        IComboBox IInhabitantEditorView.SpeciesCombo
+        ComboBox IInhabitantEditorView.SpeciesCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbSpecies); }
+            get { return cmbSpecies; }
         }
 
-        ITextBox IInhabitantEditorView.NameField
+        TextBox IInhabitantEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        ITextBox IInhabitantEditorView.NoteField
+        TextBox IInhabitantEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
-        ILabel IInhabitantEditorView.SexLabel
+        Label IInhabitantEditorView.SexLabel
         {
-            get { return GetControlHandler<ILabel>(lblSex); }
+            get { return lblSex; }
         }
 
-        IComboBox IInhabitantEditorView.SexCombo
+        ComboBox IInhabitantEditorView.SexCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbSex); }
+            get { return cmbSex; }
         }
 
-        IComboBox IInhabitantEditorView.StateCombo
+        ComboBox IInhabitantEditorView.StateCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbState); }
+            get { return cmbState; }
         }
 
         void IInhabitantEditorView.SetImage(ItemType itemType, int itemId)

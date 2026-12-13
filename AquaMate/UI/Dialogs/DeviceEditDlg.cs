@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -64,64 +63,64 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        IComboBox IDeviceEditorView.AquariumCombo
+        ComboBox IDeviceEditorView.AquariumCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbAquarium); }
+            get { return cmbAquarium; }
         }
 
-        IComboBox IDeviceEditorView.TSPointsCombo
+        ComboBox IDeviceEditorView.TSPointsCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbTSDBPoint); }
+            get { return cmbTSDBPoint; }
         }
 
-        ITextBox IDeviceEditorView.NameField
+        TextBox IDeviceEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        IComboBox IDeviceEditorView.BrandCombo
+        ComboBox IDeviceEditorView.BrandCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbBrand); }
+            get { return cmbBrand; }
         }
 
-        ICheckBox IDeviceEditorView.EnabledCheck
+        CheckBox IDeviceEditorView.EnabledCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkEnabled); }
+            get { return chkEnabled; }
         }
 
-        ICheckBox IDeviceEditorView.DigitalCheck
+        CheckBox IDeviceEditorView.DigitalCheck
         {
-            get { return GetControlHandler<ICheckBox>(chkDigital); }
+            get { return chkDigital; }
         }
 
-        IComboBox IDeviceEditorView.TypeCombo
+        ComboBox IDeviceEditorView.TypeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbType); }
+            get { return cmbType; }
         }
 
-        ITextBox IDeviceEditorView.PowerField
+        TextBox IDeviceEditorView.PowerField
         {
-            get { return GetControlHandler<ITextBox>(txtPower); }
+            get { return txtPower; }
         }
 
-        ITextBox IDeviceEditorView.WorkTimeField
+        TextBox IDeviceEditorView.WorkTimeField
         {
-            get { return GetControlHandler<ITextBox>(txtWorkTime); }
+            get { return txtWorkTime; }
         }
 
-        ITextBox IDeviceEditorView.NoteField
+        TextBox IDeviceEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
-        IComboBox IDeviceEditorView.StateCombo
+        ComboBox IDeviceEditorView.StateCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbState); }
+            get { return cmbState; }
         }
 
-        IPropertyGrid IDeviceEditorView.PropsGrid
+        PropertyGrid IDeviceEditorView.PropsGrid
         {
-            get { return GetControlHandler<IPropertyGrid>(pgProps); }
+            get { return pgProps; }
         }
 
         #endregion

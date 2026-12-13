@@ -12,7 +12,6 @@ using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.UI.Dialogs;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -41,7 +40,7 @@ namespace AquaMate.UI.Panels
 
         protected override void UpdateListView()
         {
-            var lv = GetControlHandler<IListView>(ListView);
+            var lv = ListView;
             ModelPresenter.FillNutritionsLV(lv, fModel);
         }
 

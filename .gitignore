@@ -27,3 +27,7 @@
 /.sonarqube/
 *.xml
 build_sonarqube.cmd
+
+AGENTS.md
+**/.agents/
+**/.zcode/

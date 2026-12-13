@@ -9,23 +9,23 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface IInhabitantEditorView : IEditorView<Inhabitant>
     {
-        IComboBox SpeciesCombo { get; }
-        ITextBox NameField { get; }
-        ITextBox NoteField { get; }
-        ILabel SexLabel { get; }
-        IComboBox SexCombo { get; }
-        IComboBox StateCombo { get; }
+        ComboBox SpeciesCombo { get; }
+        TextBox NameField { get; }
+        TextBox NoteField { get; }
+        Label SexLabel { get; }
+        ComboBox SexCombo { get; }
+        ComboBox StateCombo { get; }
 
         void SetImage(ItemType itemType, int itemId);
     }

@@ -7,19 +7,19 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface ISnapshotEditorView : IEditorView<Snapshot>
     {
-        ITextBox NameField { get; }
-        IPictureBox PicBox { get; }
-        IDateTimeBox TimestampField { get; }
+        TextBox NameField { get; }
+        PictureBox PicBox { get; }
+        DateTimePicker TimestampField { get; }
     }
 
 

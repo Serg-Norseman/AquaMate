@@ -8,15 +8,15 @@
 
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using AquaMate.TSDB;
+using AquaMate.UI.Components;
 using BSLib;
-using BSLib.Design;
-using BSLib.Design.Graphics;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
@@ -37,23 +37,23 @@ namespace AquaMate.UI
 
         #region Inhabitants
 
-        public static void FillInhabitantLV(IListView listView, ILabel footer, IModel model)
+        public static void FillInhabitantLV(ZListView listView, Label footer, IModel model)
         {
             try {
                 listView.Clear();
-                //listView.AddColumn("#", 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Name), 200, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Sex), 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Quantity), 50, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.SpeciesS), 150, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.State), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Aquarium), 150, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.InclusionDate), 150, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.ExclusionDate), 150, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.LifeSpan), 150, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn("Temp", 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn("PH", 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn("GH", 100, true, BSDTypes.HorizontalAlignment.Left);
+                //listView.AddColumn("#", 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 200, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Sex), 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Quantity), 50, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.SpeciesS), 150, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.State), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Aquarium), 150, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.InclusionDate), 150, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.ExclusionDate), 150, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.LifeSpan), 150, true, HorizontalAlignment.Left);
+                listView.AddColumn("Temp", 100, true, HorizontalAlignment.Left);
+                listView.AddColumn("PH", 100, true, HorizontalAlignment.Left);
+                listView.AddColumn("GH", 100, true, HorizontalAlignment.Left);
 
                 Average avgLifespan = new Average();
                 var records = model.PrepareInhabitants(-1, ALSettings.Instance.HideLosses);
@@ -79,11 +79,11 @@ namespace AquaMate.UI
                            );
 
                     if (rec.Fin) {
-                        item.SetForeColor(BSDConsts.Colors.Gray); // death, sale or gift?
+                        item.ForeColor = Color.Gray; // death, sale or gift?
                     }
                 }
 
-                listView.Sort(6, BSDTypes.SortOrder.Ascending);
+                listView.Sort(6, SortOrder.Ascending);
 
                 footer.Text = string.Format(Localizer.LS(LSID.LifeExpectancy) + ": {0}", ALCore.GetTimespanText((int)avgLifespan.GetResult()));
             } catch (Exception ex) {
@@ -95,24 +95,24 @@ namespace AquaMate.UI
 
         #region Species
 
-        public static void FillSpeciesLV(IListView listView, IModel model)
+        public static void FillSpeciesLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Name), 200, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.ScientificName), 200, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.BioFamily), 200, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Type), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn("Temp", 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn("PH", 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn("GH", 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.AdultSize), 100, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.LifeSpan), 100, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.SwimLevel), 100, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Distribution), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Habitat), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.CareLevel), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Temperament), 100, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 200, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.ScientificName), 200, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.BioFamily), 200, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Type), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn("Temp", 100, true, HorizontalAlignment.Left);
+                listView.AddColumn("PH", 100, true, HorizontalAlignment.Left);
+                listView.AddColumn("GH", 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.AdultSize), 100, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.LifeSpan), 100, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.SwimLevel), 100, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Distribution), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Habitat), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.CareLevel), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Temperament), 100, true, HorizontalAlignment.Left);
 
                 var records = model.QuerySpecies();
                 foreach (Species rec in records) {
@@ -147,15 +147,15 @@ namespace AquaMate.UI
 
         #region Nutritions
 
-        public static void FillNutritionsLV(IListView listView, IModel model)
+        public static void FillNutritionsLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Name), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Amount), 100, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Note), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.State), 80, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Amount), 100, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Note), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.State), 80, true, HorizontalAlignment.Left);
 
                 var records = model.QueryNutritions();
                 foreach (Nutrition rec in records) {
@@ -174,7 +174,7 @@ namespace AquaMate.UI
                            );
 
                     if (fin) {
-                        item.SetForeColor(BSDConsts.Colors.Gray);
+                        item.ForeColor = Color.Gray;
                     }
                 }
             } catch (Exception ex) {
@@ -186,20 +186,20 @@ namespace AquaMate.UI
 
         #region Devices
 
-        public static void FillDevicesLV(IListView listView, ILabel footer, IModel model)
+        public static void FillDevicesLV(ZListView listView, Label footer, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Aquarium), 200, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Name), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Type), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Enabled), 60, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Digital), 60, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Power), 100, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.WorkTime), 100, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.State), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Value), 80, true, BSDTypes.HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Aquarium), 200, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Type), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Enabled), 60, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Digital), 60, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Power), 100, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.WorkTime), 100, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.State), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Value), 80, true, HorizontalAlignment.Right);
 
                 double totalPow = 0.0d;
                 var records = model.QueryDevices();
@@ -232,7 +232,7 @@ namespace AquaMate.UI
                     }
 
                     if (fin) {
-                        item.SetForeColor(BSDConsts.Colors.Gray);
+                        item.ForeColor = Color.Gray;
                     }
                 }
 
@@ -248,15 +248,15 @@ namespace AquaMate.UI
 
         #region Inventory
 
-        public static void FillInventoryLV(IListView listView, IModel model)
+        public static void FillInventoryLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Name), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Type), 75, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Note), 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.State), 80, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Type), 75, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Note), 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.State), 80, true, HorizontalAlignment.Left);
 
                 var records = model.QueryInventory();
                 foreach (Inventory rec in records) {
@@ -278,7 +278,7 @@ namespace AquaMate.UI
                            );
 
                     if (fin) {
-                        item.SetForeColor(BSDConsts.Colors.Gray);
+                        item.ForeColor = Color.Gray;
                     }
                 }
             } catch (Exception ex) {
@@ -290,15 +290,15 @@ namespace AquaMate.UI
 
         #region Maintenances
 
-        public static void FillMaintenancesLV(IListView listView, IModel model, string selectedAquarium)
+        public static void FillMaintenancesLV(ZListView listView, IModel model, string selectedAquarium)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Type), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Value), 100, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Note), 250, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Type), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Value), 100, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Note), 250, true, HorizontalAlignment.Left);
 
                 var records = model.QueryMaintenances();
                 records.Sort((x, y) => { return -x.Timestamp.CompareTo(y.Timestamp); });
@@ -327,24 +327,24 @@ namespace AquaMate.UI
 
         #region Measures
 
-        public static void FillMeasuresLV(IListView listView, IModel model, string selectedAquarium)
+        public static void FillMeasuresLV(ZListView listView, IModel model, string selectedAquarium)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Timestamp), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn("Temp (°C)", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("NO3 (mg/l)", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("NO2 (mg/l)", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("GH (°d)", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("KH (°d)", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("pH", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("Cl2 (mg/l)", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("CO2", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("NHtot", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("NH3", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("NH4", 60, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("PO4", 60, true, BSDTypes.HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Timestamp), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn("Temp (°C)", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("NO3 (mg/l)", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("NO2 (mg/l)", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("GH (°d)", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("KH (°d)", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("pH", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("Cl2 (mg/l)", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("CO2", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("NHtot", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("NH3", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("NH4", 60, true, HorizontalAlignment.Right);
+                listView.AddColumn("PO4", 60, true, HorizontalAlignment.Right);
 
                 var records = model.QueryMeasures();
                 records.Sort((x, y) => { return -x.Timestamp.CompareTo(y.Timestamp); });
@@ -380,14 +380,14 @@ namespace AquaMate.UI
 
         #region Notes
 
-        public static void FillNotesLV(IListView listView, IModel model)
+        public static void FillNotesLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Event), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Text), 250, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Event), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Text), 250, true, HorizontalAlignment.Left);
 
                 var records = model.QueryNotes();
                 records.Sort((x, y) => { return -x.Timestamp.CompareTo(y.Timestamp); });
@@ -412,17 +412,17 @@ namespace AquaMate.UI
 
         #region Schedule
 
-        public static void FillScheduleLV(IListView listView, IModel model)
+        public static void FillScheduleLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Event), 100, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Reminder), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Status), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Note), 250, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Aquarium), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Event), 100, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Reminder), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Status), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Note), 250, true, HorizontalAlignment.Left);
 
                 var records = model.QuerySchedule();
                 foreach (Schedule rec in records) {
@@ -450,19 +450,19 @@ namespace AquaMate.UI
 
         #region Transfers
 
-        public static void FillTransfersLV(IListView listView, IModel model, IFont boldFont)
+        public static void FillTransfersLV(ZListView listView, IModel model, Font boldFont)
         {
             listView.Clear();
-            listView.AddColumn(Localizer.LS(LSID.Date), 80, true, BSDTypes.HorizontalAlignment.Left);
-            listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, BSDTypes.HorizontalAlignment.Left);
-            listView.AddColumn(Localizer.LS(LSID.Item), 140, true, BSDTypes.HorizontalAlignment.Left);
-            listView.AddColumn(Localizer.LS(LSID.Type), 80, true, BSDTypes.HorizontalAlignment.Left);
-            listView.AddColumn(Localizer.LS(LSID.SourceTank), 80, true, BSDTypes.HorizontalAlignment.Left);
-            listView.AddColumn(Localizer.LS(LSID.TargetTank), 80, true, BSDTypes.HorizontalAlignment.Left);
-            listView.AddColumn(Localizer.LS(LSID.Quantity), 80, true, BSDTypes.HorizontalAlignment.Right);
-            listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, BSDTypes.HorizontalAlignment.Right);
-            listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, BSDTypes.HorizontalAlignment.Left);
-            listView.AddColumn(Localizer.LS(LSID.Cause), 80, true, BSDTypes.HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.Date), 80, true, HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.Item), 140, true, HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.Type), 80, true, HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.SourceTank), 80, true, HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.TargetTank), 80, true, HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.Quantity), 80, true, HorizontalAlignment.Right);
+            listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, HorizontalAlignment.Right);
+            listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, HorizontalAlignment.Left);
+            listView.AddColumn(Localizer.LS(LSID.Cause), 80, true, HorizontalAlignment.Left);
 
             var records = model.QueryTransfers();
             records.Sort((x, y) => { return -x.Timestamp.CompareTo(y.Timestamp); });
@@ -493,17 +493,17 @@ namespace AquaMate.UI
                            );
 
                 if (itemType == ItemType.Aquarium) {
-                    item.SetFont(boldFont);
+                    item.Font = boldFont;
                 }
 
                 switch (rec.Type) {
                     case TransferType.Sale:
-                        item.SetForeColor(BSDConsts.Colors.DimGray);
+                        item.ForeColor = Color.DimGray;
                         break;
 
                     case TransferType.Death:
                     case TransferType.Exclusion:
-                        item.SetForeColor(BSDConsts.Colors.Gray);
+                        item.ForeColor = Color.Gray;
                         break;
                 }
 
@@ -518,7 +518,7 @@ namespace AquaMate.UI
             }
         }
 
-        public static void FillTransfersLVPreview(IListView listView, IModel model, Entity item, bool ftAquariums = true)
+        public static void FillTransfersLVPreview(ZListView listView, IModel model, Entity item, bool ftAquariums = true)
         {
             try {
                 ItemType itemType;
@@ -551,16 +551,16 @@ namespace AquaMate.UI
                 listView.BeginUpdate();
 
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Date), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Date), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, HorizontalAlignment.Left);
                 if (ftAquariums) {
-                    listView.AddColumn(Localizer.LS(LSID.SourceTank), 80, true, BSDTypes.HorizontalAlignment.Left);
-                    listView.AddColumn(Localizer.LS(LSID.TargetTank), 80, true, BSDTypes.HorizontalAlignment.Left);
+                    listView.AddColumn(Localizer.LS(LSID.SourceTank), 80, true, HorizontalAlignment.Left);
+                    listView.AddColumn(Localizer.LS(LSID.TargetTank), 80, true, HorizontalAlignment.Left);
                 }
-                listView.AddColumn(Localizer.LS(LSID.Quantity), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Cause), 80, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Quantity), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Cause), 80, true, HorizontalAlignment.Left);
 
                 //Font defFont = listView.Font;
                 //Font boldFont = new Font(defFont, FontStyle.Bold);
@@ -571,7 +571,7 @@ namespace AquaMate.UI
                     string itName = (itemRec == null) ? string.Empty : itemRec.ToString();
                     string strType = Localizer.LS(ALData.TransferTypes[(int)rec.Type]);
 
-                    IListItem listItem;
+                    ZListItem listItem;
                     if (ftAquariums) {
                         Aquarium aqmSour = model.Cache.Get<Aquarium>(ItemType.Aquarium, rec.SourceId);
                         Aquarium aqmTarg = model.Cache.Get<Aquarium>(ItemType.Aquarium, rec.TargetId);
@@ -603,12 +603,12 @@ namespace AquaMate.UI
 
                     switch (rec.Type) {
                         case TransferType.Sale:
-                            listItem.SetForeColor(BSDConsts.Colors.DimGray);
+                            listItem.ForeColor = Color.DimGray;
                             break;
 
                         case TransferType.Death:
                         case TransferType.Exclusion:
-                            listItem.SetForeColor(BSDConsts.Colors.Gray);
+                            listItem.ForeColor = Color.Gray;
                             break;
                     }
                 }
@@ -623,19 +623,19 @@ namespace AquaMate.UI
 
         #region Budget
 
-        public static void FillBudgetLV(IListView listView, IModel model, IList<Transfer> records, IFont boldFont)
+        public static void FillBudgetLV(ZListView listView, IModel model, IList<Transfer> records, Font boldFont)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Date), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Item), 140, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Quantity), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Sum), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.State), 80, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Date), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Item), 140, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Quantity), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Sum), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.State), 80, true, HorizontalAlignment.Left);
 
                 foreach (Transfer rec in records) {
                     int factor = 0;
@@ -675,7 +675,7 @@ namespace AquaMate.UI
                                    );
 
                             if (itemType == ItemType.Aquarium) {
-                                item.SetFont(boldFont);
+                                item.Font = boldFont;
                             }
                         }
                     }
@@ -685,18 +685,18 @@ namespace AquaMate.UI
             }
         }
 
-        public static void FillPricelistLV(IListView listView, IModel model, IList<Transfer> records)
+        public static void FillPricelistLV(ZListView listView, IModel model, IList<Transfer> records)
         {
             if (listView == null) return;
 
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Item), 140, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Date), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, BSDTypes.HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Type), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Brand), 50, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Item), 140, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Shop), 180, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Date), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.UnitPrice), 80, true, HorizontalAlignment.Right);
 
                 foreach (Transfer rec in records) {
                     if (rec.Type == TransferType.Purchase && rec.UnitPrice != 0.0f) {
@@ -718,7 +718,7 @@ namespace AquaMate.UI
                     }
                 }
 
-                listView.Sort(2, BSDTypes.SortOrder.Ascending);
+                listView.Sort(2, SortOrder.Ascending);
             } catch (Exception ex) {
                 fLogger.WriteError("FillPricelistLV()", ex);
             }
@@ -728,14 +728,14 @@ namespace AquaMate.UI
 
         #region Brands
 
-        public static void FillBrandsLV(IListView listView, IModel model)
+        public static void FillBrandsLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Name), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Country), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.WebSite), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Email), 120, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Country), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.WebSite), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Email), 120, true, HorizontalAlignment.Left);
 
                 var records = model.QueryBrands();
                 foreach (Brand rec in records) {
@@ -747,7 +747,7 @@ namespace AquaMate.UI
                            );
                 }
 
-                listView.Sort(0, BSDTypes.SortOrder.Ascending);
+                listView.Sort(0, SortOrder.Ascending);
             } catch (Exception ex) {
                 fLogger.WriteError("FillBrandsLV()", ex);
             }
@@ -757,15 +757,15 @@ namespace AquaMate.UI
 
         #region Shops
 
-        public static void FillShopsLV(IListView listView, IModel model)
+        public static void FillShopsLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Name), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Address), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Telephone), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.WebSite), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Email), 120, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Address), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Telephone), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.WebSite), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Email), 120, true, HorizontalAlignment.Left);
 
                 var records = model.QueryShops();
                 foreach (Shop rec in records) {
@@ -778,7 +778,7 @@ namespace AquaMate.UI
                            );
                 }
 
-                listView.Sort(0, BSDTypes.SortOrder.Ascending);
+                listView.Sort(0, SortOrder.Ascending);
             } catch (Exception ex) {
                 fLogger.WriteError("FillShopsLV()", ex);
             }
@@ -788,12 +788,12 @@ namespace AquaMate.UI
 
         #region Snapshots
 
-        public static void FillSnapshotsLV(IListView listView, IModel model)
+        public static void FillSnapshotsLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Name), 120, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, BSDTypes.HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Name), 120, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Date), 120, true, HorizontalAlignment.Left);
 
                 var records = model.QuerySnapshots();
                 records.Sort((x, y) => { return -x.Timestamp.CompareTo(y.Timestamp); });
@@ -813,17 +813,17 @@ namespace AquaMate.UI
 
         #region TSPoints
 
-        public static void FillTSPointsLV(IListView listView, IModel model)
+        public static void FillTSPointsLV(ZListView listView, IModel model)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Name), 140, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Unit), 80, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Min), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Max), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn(Localizer.LS(LSID.Deviation), 80, true, BSDTypes.HorizontalAlignment.Right);
-                listView.AddColumn("SID", 140, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Value), 80, true, BSDTypes.HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Name), 140, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Unit), 80, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Min), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Max), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Deviation), 80, true, HorizontalAlignment.Right);
+                listView.AddColumn("SID", 140, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Value), 80, true, HorizontalAlignment.Right);
 
                 TSDatabase tsdb = model.TSDB;
                 var records = tsdb.GetPoints();
@@ -847,12 +847,12 @@ namespace AquaMate.UI
 
         #region TSValues
 
-        public static void FillTSValuesLV(IListView listView, IModel model, int pointId)
+        public static void FillTSValuesLV(ZListView listView, IModel model, int pointId)
         {
             try {
                 listView.Clear();
-                listView.AddColumn(Localizer.LS(LSID.Timestamp), 140, true, BSDTypes.HorizontalAlignment.Left);
-                listView.AddColumn(Localizer.LS(LSID.Value), 120, true, BSDTypes.HorizontalAlignment.Right);
+                listView.AddColumn(Localizer.LS(LSID.Timestamp), 140, true, HorizontalAlignment.Left);
+                listView.AddColumn(Localizer.LS(LSID.Value), 120, true, HorizontalAlignment.Right);
 
                 TSDatabase tsdb = model.TSDB;
                 var records = tsdb.QueryValues(pointId, DateTime.Now.AddDays(-60), DateTime.Now);

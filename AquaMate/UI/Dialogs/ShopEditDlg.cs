@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -54,34 +53,34 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ITextBox IShopEditorView.NameField
+        TextBox IShopEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        ITextBox IShopEditorView.AddressField
+        TextBox IShopEditorView.AddressField
         {
-            get { return GetControlHandler<ITextBox>(txtAddress); }
+            get { return txtAddress; }
         }
 
-        ITextBox IShopEditorView.TelephoneField
+        TextBox IShopEditorView.TelephoneField
         {
-            get { return GetControlHandler<ITextBox>(txtTelephone); }
+            get { return txtTelephone; }
         }
 
-        ITextBox IShopEditorView.WebSiteField
+        TextBox IShopEditorView.WebSiteField
         {
-            get { return GetControlHandler<ITextBox>(txtWebSite); }
+            get { return txtWebSite; }
         }
 
-        ITextBox IShopEditorView.EmailField
+        TextBox IShopEditorView.EmailField
         {
-            get { return GetControlHandler<ITextBox>(txtEmail); }
+            get { return txtEmail; }
         }
 
-        ITextBox IShopEditorView.NoteField
+        TextBox IShopEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
         #endregion

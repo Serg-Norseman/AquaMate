@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -53,29 +52,29 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        IComboBox IMaintenanceEditorView.AquariumCombo
+        ComboBox IMaintenanceEditorView.AquariumCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbAquarium); }
+            get { return cmbAquarium; }
         }
 
-        IDateTimeBox IMaintenanceEditorView.TimestampField
+        DateTimePicker IMaintenanceEditorView.TimestampField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpDateTime); }
+            get { return dtpDateTime; }
         }
 
-        IComboBox IMaintenanceEditorView.TypeCombo
+        ComboBox IMaintenanceEditorView.TypeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbType); }
+            get { return cmbType; }
         }
 
-        ITextBox IMaintenanceEditorView.ValueField
+        TextBox IMaintenanceEditorView.ValueField
         {
-            get { return GetControlHandler<ITextBox>(txtValue); }
+            get { return txtValue; }
         }
 
-        ITextBox IMaintenanceEditorView.NoteField
+        TextBox IMaintenanceEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
         #endregion

@@ -7,20 +7,20 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface INoteEditorView : IEditorView<Note>
     {
-        IComboBox AquariumCombo { get; }
-        IDateTimeBox TimestampField { get; }
-        ITextBox EventField { get; }
-        ITextBox NoteField { get; }
+        ComboBox AquariumCombo { get; }
+        DateTimePicker TimestampField { get; }
+        TextBox EventField { get; }
+        TextBox NoteField { get; }
     }
 
 

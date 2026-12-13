@@ -7,7 +7,6 @@
  */
 
 using System;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -19,7 +18,7 @@ namespace AquaMate.UI.Panels
 
         protected override void UpdateListView()
         {
-            var lv = GetControlHandler<IListView>(ListView);
+            var lv = ListView;
             var records = fModel.QueryTransferExpenses();
             ModelPresenter.FillPricelistLV(lv, fModel, records);
         }

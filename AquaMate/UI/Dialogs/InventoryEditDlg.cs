@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -62,41 +61,41 @@ namespace AquaMate.UI.Dialogs
         private void tabControl_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (tabControl.SelectedIndex == 1) {
-                var lv = GetControlHandler<IListView>(lvTransfers);
+                var lv = lvTransfers;
                 ModelPresenter.FillTransfersLVPreview(lv, fPresenter.Model, fPresenter.Record, false);
             }
         }
 
         #region View interface implementation
 
-        ITextBox IInventoryEditorView.NameField
+        TextBox IInventoryEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        IComboBox IInventoryEditorView.BrandCombo
+        ComboBox IInventoryEditorView.BrandCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbBrand); }
+            get { return cmbBrand; }
         }
 
-        IComboBox IInventoryEditorView.TypeCombo
+        ComboBox IInventoryEditorView.TypeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbType); }
+            get { return cmbType; }
         }
 
-        ITextBox IInventoryEditorView.NoteField
+        TextBox IInventoryEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
-        IComboBox IInventoryEditorView.StateCombo
+        ComboBox IInventoryEditorView.StateCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbState); }
+            get { return cmbState; }
         }
 
-        IPropertyGrid IInventoryEditorView.PropsGrid
+        PropertyGrid IInventoryEditorView.PropsGrid
         {
-            get { return GetControlHandler<IPropertyGrid>(pgProps); }
+            get { return pgProps; }
         }
 
         #endregion

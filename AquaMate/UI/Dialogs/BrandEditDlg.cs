@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -53,29 +52,29 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ITextBox IBrandEditorView.NameField
+        TextBox IBrandEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        IComboBox IBrandEditorView.CountryCombo
+        ComboBox IBrandEditorView.CountryCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbCountry); }
+            get { return cmbCountry; }
         }
 
-        ITextBox IBrandEditorView.WebSiteField
+        TextBox IBrandEditorView.WebSiteField
         {
-            get { return GetControlHandler<ITextBox>(txtWebSite); }
+            get { return txtWebSite; }
         }
 
-        ITextBox IBrandEditorView.EmailField
+        TextBox IBrandEditorView.EmailField
         {
-            get { return GetControlHandler<ITextBox>(txtEmail); }
+            get { return txtEmail; }
         }
 
-        ITextBox IBrandEditorView.NoteField
+        TextBox IBrandEditorView.NoteField
         {
-            get { return GetControlHandler<ITextBox>(txtNote); }
+            get { return txtNote; }
         }
 
         #endregion

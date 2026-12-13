@@ -7,30 +7,30 @@
  */
 
 using System;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface IMeasureEditorView : IEditorView<Measure>
     {
-        IComboBox AquariumCombo { get; }
-        IDateTimeBox TimestampField { get; }
-        ITextBox TemperatureField { get; }
-        ITextBox NO3Field { get; }
-        ITextBox NO2Field { get; }
-        ITextBox GHField { get; }
-        ITextBox KHField { get; }
-        ITextBox PHField { get; }
-        ITextBox Cl2Field { get; }
-        ITextBox CO2Field { get; }
-        ITextBox NHField { get; }
-        ITextBox NH3Field { get; }
-        ITextBox NH4Field { get; }
-        ITextBox PO4Field { get; }
+        ComboBox AquariumCombo { get; }
+        DateTimePicker TimestampField { get; }
+        TextBox TemperatureField { get; }
+        TextBox NO3Field { get; }
+        TextBox NO2Field { get; }
+        TextBox GHField { get; }
+        TextBox KHField { get; }
+        TextBox PHField { get; }
+        TextBox Cl2Field { get; }
+        TextBox CO2Field { get; }
+        TextBox NHField { get; }
+        TextBox NH3Field { get; }
+        TextBox NH4Field { get; }
+        TextBox PO4Field { get; }
     }
 
 

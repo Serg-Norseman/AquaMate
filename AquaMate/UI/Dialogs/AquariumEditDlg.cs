@@ -11,7 +11,6 @@ using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -87,74 +86,74 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ITextBox IAquariumEditorView.NameField
+        TextBox IAquariumEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        IComboBox IAquariumEditorView.BrandCombo
+        ComboBox IAquariumEditorView.BrandCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbBrand); }
+            get { return cmbBrand; }
         }
 
-        ITextBox IAquariumEditorView.DescriptionField
+        TextBox IAquariumEditorView.DescriptionField
         {
-            get { return GetControlHandler<ITextBox>(txtDesc); }
+            get { return txtDesc; }
         }
 
-        IComboBox IAquariumEditorView.ShapeCombo
+        ComboBox IAquariumEditorView.ShapeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbShape); }
+            get { return cmbShape; }
         }
 
-        IComboBox IAquariumEditorView.WaterTypeCombo
+        ComboBox IAquariumEditorView.WaterTypeCombo
         {
-            get { return GetControlHandler<IComboBox>(cmbWaterType); }
+            get { return cmbWaterType; }
         }
 
-        /*IDateTimeBox IAquariumEditorView.StartDateField
+        /*DateTimePicker IAquariumEditorView.StartDateField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpStartDate); } // deprecated
+            get { return dtpStartDate; } // deprecated
         }
 
-        IDateTimeBox IAquariumEditorView.StopDateField
+        DateTimePicker IAquariumEditorView.StopDateField
         {
-            get { return GetControlHandler<IDateTimeBox>(dtpStopDate); } // deprecated
+            get { return dtpStopDate; } // deprecated
         }*/
 
-        ITextBox IAquariumEditorView.TankVolumeField
+        TextBox IAquariumEditorView.TankVolumeField
         {
-            get { return GetControlHandler<ITextBox>(txtTankVolume); }
+            get { return txtTankVolume; }
         }
 
-        ITextBox IAquariumEditorView.UnderfillHeightField
+        TextBox IAquariumEditorView.UnderfillHeightField
         {
-            get { return GetControlHandler<ITextBox>(txtUnderfillHeight); }
+            get { return txtUnderfillHeight; }
         }
 
-        ITextBox IAquariumEditorView.SoilHeightField
+        TextBox IAquariumEditorView.SoilHeightField
         {
-            get { return GetControlHandler<ITextBox>(txtSoilHeight); }
+            get { return txtSoilHeight; }
         }
 
-        IPropertyGrid IAquariumEditorView.PropsGrid
+        PropertyGrid IAquariumEditorView.PropsGrid
         {
-            get { return GetControlHandler<IPropertyGrid>(pgProps); }
+            get { return pgProps; }
         }
 
-        ITextBox IAquariumEditorView.WaterVolumeField
+        TextBox IAquariumEditorView.WaterVolumeField
         {
-            get { return GetControlHandler<ITextBox>(txtWaterVolume); }
+            get { return txtWaterVolume; }
         }
 
-        ITextBox IAquariumEditorView.SoilVolumeField
+        TextBox IAquariumEditorView.SoilVolumeField
         {
-            get { return GetControlHandler<ITextBox>(txtSoilVolume); }
+            get { return txtSoilVolume; }
         }
 
-        ITextBox IAquariumEditorView.SoilMassField
+        TextBox IAquariumEditorView.SoilMassField
         {
-            get { return GetControlHandler<ITextBox>(txtSoilMass); }
+            get { return txtSoilMass; }
         }
 
         #endregion

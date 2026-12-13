@@ -8,30 +8,30 @@
 
 using System;
 using System.ComponentModel;
+using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.Core.Model;
 using AquaMate.Core.Types;
 using AquaMate.Logging;
 using BSLib;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI
 {
     public interface IAquariumEditorView : IEditorView<Aquarium>
     {
-        ITextBox NameField { get; }
-        IComboBox BrandCombo { get; }
-        ITextBox DescriptionField { get; }
-        IComboBox ShapeCombo { get; }
-        IComboBox WaterTypeCombo { get; }
+        TextBox NameField { get; }
+        ComboBox BrandCombo { get; }
+        TextBox DescriptionField { get; }
+        ComboBox ShapeCombo { get; }
+        ComboBox WaterTypeCombo { get; }
 
-        ITextBox TankVolumeField { get; }
-        ITextBox UnderfillHeightField { get; }
-        ITextBox SoilHeightField { get; }
-        IPropertyGrid PropsGrid { get; }
-        ITextBox WaterVolumeField { get; }
-        ITextBox SoilVolumeField { get; }
-        ITextBox SoilMassField { get; }
+        TextBox TankVolumeField { get; }
+        TextBox UnderfillHeightField { get; }
+        TextBox SoilHeightField { get; }
+        PropertyGrid PropsGrid { get; }
+        TextBox WaterVolumeField { get; }
+        TextBox SoilVolumeField { get; }
+        TextBox SoilMassField { get; }
     }
 
 

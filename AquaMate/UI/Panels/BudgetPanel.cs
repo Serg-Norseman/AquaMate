@@ -17,8 +17,6 @@ using AquaMate.Core.Types;
 using AquaMate.UI.Charts;
 using AquaMate.UI.Components;
 using BSLib;
-using BSLib.Design.Handlers;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Panels
 {
@@ -64,8 +62,8 @@ namespace AquaMate.UI.Panels
 
         protected override void UpdateListView()
         {
-            var boldFont = new FontHandler(new Font(ListView.Font, FontStyle.Bold));
-            var lv = GetControlHandler<IListView>(ListView);
+            var boldFont = new Font(ListView.Font, FontStyle.Bold);
+            var lv = ListView;
             var records = fModel.QueryTransferExpenses();
             ModelPresenter.FillBudgetLV(lv, fModel, records, boldFont);
 

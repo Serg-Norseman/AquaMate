@@ -10,7 +10,6 @@ using System;
 using System.Windows.Forms;
 using AquaMate.Core;
 using AquaMate.TSDB;
-using BSLib.Design.MVP.Controls;
 
 namespace AquaMate.UI.Dialogs
 {
@@ -53,34 +52,34 @@ namespace AquaMate.UI.Dialogs
 
         #region View interface implementation
 
-        ITextBox ITSPointEditorView.NameField
+        TextBox ITSPointEditorView.NameField
         {
-            get { return GetControlHandler<ITextBox>(txtName); }
+            get { return txtName; }
         }
 
-        ITextBox ITSPointEditorView.MeasureUnitField
+        TextBox ITSPointEditorView.MeasureUnitField
         {
-            get { return GetControlHandler<ITextBox>(txtUoM); }
+            get { return txtUoM; }
         }
 
-        ITextBox ITSPointEditorView.MinField
+        TextBox ITSPointEditorView.MinField
         {
-            get { return GetControlHandler<ITextBox>(txtMin); }
+            get { return txtMin; }
         }
 
-        ITextBox ITSPointEditorView.MaxField
+        TextBox ITSPointEditorView.MaxField
         {
-            get { return GetControlHandler<ITextBox>(txtMax); }
+            get { return txtMax; }
         }
 
-        ITextBox ITSPointEditorView.DeviationField
+        TextBox ITSPointEditorView.DeviationField
         {
-            get { return GetControlHandler<ITextBox>(txtDeviation); }
+            get { return txtDeviation; }
         }
 
-        ITextBox ITSPointEditorView.SIDField
+        TextBox ITSPointEditorView.SIDField
         {
-            get { return GetControlHandler<ITextBox>(txtSID); }
+            get { return txtSID; }
         }
 
         #endregion
