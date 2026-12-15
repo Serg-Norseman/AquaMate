@@ -64,20 +64,12 @@ public class RuntimeContext : IRuntimeContext
 
     public RuntimeContext(IMCPServer mcpServer)
     {
-        /*bool dbEnabled = true;
-        var dbPath = Path.Combine(AppHost.GetAppDataPathStatic(), "gkrag.db");
-        if (dbEnabled)
-            LLMDatabase.SetDBPath(dbPath);
-
-        var allowedDirectories = "D:\\TEMP\\mem".Split(';');*/
-
         MemoryEnabled = false;
         ProfileEnabled = false;
         TasksEnabled = false;
         FTSEnabled = false;
 
         fMCPServer = mcpServer;
-        //fFileSystem = new FileSystemService(allowedDirectories);
     }
 
     public T Get<T>() where T : class
@@ -108,7 +100,7 @@ public class RuntimeContext : IRuntimeContext
 
     public static void InitFeatures(MCPServer mcpServer)
     {
-        mcpServer.InitFeatures(false, false);
+        mcpServer.InitFeatures(false);
 
         // Aquarium tools
         mcpServer.RegisterTool(new AquariumListTool());
